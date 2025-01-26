@@ -1,5 +1,3 @@
-# Arquitectura del proyecto
-
 ## Descripción
 
 ### API (cmd/api/main.go)
