@@ -1,4 +1,4 @@
-## Descripción
+## Componentes
 
 ### API (cmd/api/main.go)
 El punto de entrada del sistema es el archivo main.go, que se encuentra en la carpeta cmd/api. Este archivo es responsable de inicializar los componentes principales de la aplicación, tales como:
@@ -30,3 +30,51 @@ Los repositorios se encuentran en la carpeta internal/repositories y son respons
 ### Rutas (internal/routes)
 Las rutas se definen en la carpeta internal/routes y se organizan en varios archivos, como index_routes.go, user_routes.go, tweets_routes.go, entre otros. Cada uno de estos archivos define las rutas específicas para usuarios, tweets, etc. Las rutas se centralizan en index_routes.go, que luego es importado y llamado en main.go para configurar la aplicación. Esta estructura modularizada permite una mejor organización y escalabilidad del proyecto, facilitando su mantenimiento y ampliación.
 
+---
+
+## Flujo de datos
+
+### Flujo de una solicitud para publicar un tweet:
+
+Un usuario hace una solicitud POST a la API para publicar un tweet.
+- El controlador recibe la solicitud a través de la ruta y pasa los datos a los servicios para crear el tweet.
+- El servicio válida que el contenido del tweet no supere los 280 caracteres y que el usuario "creador" del tweet exista, si alguna de las dos condiciones no se cumple, se devuelve un mensaje de error al controlador, si ambas condiciones son verdaderas el servicio interactúa con el repositorio de base de datos para almacenar el tweet en SQLite (o PostgreSQL si está configurado).
+- La respuesta se envía de vuelta al usuario, confirmando que el tweet se ha publicado.
+
+### Flujo de una solicitud para obtener el timeline de un usuario:
+
+- Un usuario hace una solicitud GET para ver su timeline.
+- El controlador recibe la solicitud a través de la ruta y pasa los datos al servicio encargado de generar el timeline.
+- El servicio consulta Redis para obtener el timeline del usuario. Si Redis no está disponible o ese timeline solicitado no está guardado, se hace una consulta directa a la base de datos.
+- Si la consulta es exitosa, el resultado (los tweets de los usuarios seguidos ordenados por fecha de forma DESC) se devuelve al usuario. Antes de devolver la información al usuario, si existe conexión a Redis, el caché se actualiza para optimizar futuras lecturas.
+
+## Estructura de Carpetas
+
+La estructura del proyecto está organizada de manera modular para garantizar una clara separación de responsabilidades:
+
+- cmd:
+  - api: Contiene el archivo main.go que inicializa y configura la aplicación.
+- internal:
+  - controllers: Controladores que gestionan las peticiones y respuestas.
+  - models: Define las entidades y modelos de datos (users, tweets, follows).
+  - repositories: Implementa la lógica de acceso a datos, interactuando con la base de datos.
+  - routes: Configura las rutas de la API.
+  - services: Contiene la lógica de negocio principal, como la publicación de tweets y la obtención del timeline.
+- pkg:
+  - db: Contiene la configuración y funciones para conectar a la base de datos (SQLite y PostgreSQL).
+  - factory: Implementa el patrón Factory para decidir qué tipo de base de datos utilizar (SQLite o PostgreSQL).
+  - redis_db: Contiene la configuración para utilizar Redis.
+  - utils: Funciones generales que pueden ser reutilizadas en todo el sistema.
+  - tests: Contiene las pruebas funcionales para garantizar el correcto funcionamiento del sistema.
+
+## Escalabilidad y optimización
+
+La arquitectura está diseñada para ser escalable y optimizada para consultas, utilizando las siguientes técnicas/tecnologías:
+- Caché con Redis: Mejora la lectura de datos, especialmente para las consultas de timelines y seguidores. Redis actúa como un almacén en memoria para reducir la carga sobre la base de datos.
+- Paginado: Se implementa paginado en las consultas utilizando *limit* y *offset* para evitar que la base de datos o Redis devuelvan grandes volúmenes de datos de una sola vez.
+- Bases de Datos: Si bien SQLite existe para un entorno de pruebas, PostgreSQL se elige como la opción para la base de datos en un entorno de producción debido a varias razones que están relacionadas con la escalabilidad y optimización:
+
+  - Rendimiento en Lecturas y Escrituras: PostgreSQL es conocido por su capacidad para manejar un gran volumen de transacciones concurrentes, tanto de lecturas como escrituras, lo cual es fundamental en un escenario con un gran número de usuarios, seguidores y/o tweets.
+  - Soporte para Operaciones Distribuidas y Replicación: Permite la configuración de replicas y clústers, lo que facilita la escalabilidad horizontal, es decir, distribuir la carga entre múltiples servidores. 
+  - Rendimiento optimizado: Tiene un motor de consultas avanzado y soporta índices, optimizaciones
+  de consultas y otras características que lo convierte en una buena opción para aplicaciones que requieren un alto rendimiento.
