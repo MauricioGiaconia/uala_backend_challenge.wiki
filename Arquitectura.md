@@ -2,7 +2,7 @@
 
 ## Descripción
 
-### API Gateway (cmd/api/main.go)
+### API (cmd/api/main.go)
 El punto de entrada del sistema es el archivo main.go, que se encuentra en la carpeta cmd/api. Este archivo es responsable de inicializar los componentes principales de la aplicación, tales como:
 
 - Routes: Configura las rutas del API utilizando el framework GIN.
