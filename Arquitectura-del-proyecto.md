@@ -47,6 +47,9 @@ Un usuario hace una solicitud POST a la API para publicar un tweet.
 - El controlador recibe la solicitud a través de la ruta y pasa los datos al servicio encargado de generar el timeline.
 - El servicio consulta Redis para obtener el timeline del usuario. Si Redis no está disponible o ese timeline solicitado no está guardado, se hace una consulta directa a la base de datos.
 - Si la consulta es exitosa, se devuelven al usuario los tweets de los usuarios seguidos, ordenados por fecha en forma descendente (DESC). Antes de enviar la información al usuario, si hay conexión a Redis, el caché se actualiza para optimizar futuras lecturas. Al guardar la información en Redis, se evalúa si los datos obtenidos corresponden a una "página completa", basándose en el límite (limit) de la consulta y la cantidad de datos recuperados. Este indicador (un valor booleano) permite mantener el timeline actualizado en caso de que un usuario seguido publique un nuevo Tweet.
+A continuación, se deja adjunto del flujo general de la obtención de un timeline. En este diagrama no se contemplan los casos de errores que puede arrojar y están validados en el endpoint (status 500)
+
+![Diagrama en blanco](https://github.com/user-attachments/assets/c3a26128-4fcd-43c7-bc41-64ba1719ef38)
 
 ## Estructura de Carpetas
 
