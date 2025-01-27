@@ -51,7 +51,7 @@ Un usuario hace una solicitud POST a la API para publicar un tweet.
 
 A continuación, se deja adjunto del flujo general de la obtención de un timeline. En este diagrama no se contemplan los casos de errores que puede arrojar y están validados en el controller (status 500)
 
-![Diagrama en blanco](https://github.com/user-attachments/assets/c3a26128-4fcd-43c7-bc41-64ba1719ef38)
+![Diagrama en blanco](https://github.com/user-attachments/assets/c23d6ef9-ecd4-4c10-8a66-4586d6a448f0)
 
 ## Estructura de Carpetas
 
@@ -75,7 +75,7 @@ La estructura del proyecto está organizada de manera modular para garantizar un
 ## Escalabilidad y optimización
 
 La arquitectura está diseñada para ser escalable y optimizada para consultas, utilizando las siguientes técnicas/tecnologías:
-- Caché con Redis: Mejora la lectura de datos, especialmente para las consultas de timelines y seguidores. Redis actúa como un almacén en memoria para reducir la carga sobre la base de datos. Tambien, se contempla el caso en que Redis falle, si esto sucede, la aplicación seguirá funcionando pero haciendo las consultas directamente sobre la base de datos relacional!
+- Caché con Redis: Mejora la lectura de datos, especialmente para las consultas de timelines y seguidores. Redis actúa como un almacén en memoria para reducir la carga sobre la base de datos. Tambien, se contempla el caso en que Redis falle, si esto sucede, la aplicación seguirá funcionando pero haciendo las consultas directamente sobre la base de datos relacional.
 - Paginado: Se implementa paginado en las consultas utilizando *limit* y *offset* para evitar que la base de datos o Redis devuelvan grandes volúmenes de datos de una sola vez.
 - Bases de Datos relacional: Si bien SQLite existe para un entorno de pruebas, PostgreSQL se elige como la opción para la base de datos en un entorno de producción debido a varias razones que están relacionadas con la escalabilidad y optimización:
 
