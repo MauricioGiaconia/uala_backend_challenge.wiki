@@ -53,7 +53,6 @@ Un usuario hace una solicitud POST a la API para publicar un tweet.
 
 A continuación, se deja adjunto del flujo general de la obtención de un timeline. En este diagrama no se contemplan los casos de errores que puede arrojar y están validados en el controller (status 500)
 
-![Diagrama en blanco](https://github.com/user-attachments/assets/c23d6ef9-ecd4-4c10-8a66-4586d6a448f0)
 
 ### Flujo de un seguimiento de usuario
 
