@@ -39,7 +39,7 @@ Este resultado muestra una eficiencia considerable cuando se utiliza Redis como 
 
 
 ### Prueba 2: Creación de Tweets y obtención de Timeline SIN Redis
-En esta prueba, solo se utilizó la base de datos SQL para para crear Tweets y obtener el timeline consultado. Esto significó un aumento considerable en el tiempo de ejecución con menos peticiones.
+En esta prueba, solo se utilizó la base de datos SQL para crear Tweets y obtener el timeline consultado. Esto significó un aumento considerable en el tiempo de ejecución con menos peticiones.
 
 #### Resultados:
 - Tiempo total de ejecución: 12292197 ns (aproximadamente 12.29 ms)
