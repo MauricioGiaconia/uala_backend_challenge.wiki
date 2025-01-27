@@ -7,6 +7,7 @@ El objetivo de este benchmark es evaluar el rendimiento de la creación de tweet
 El entorno de prueba está configurado con los siguientes componentes:
 
 PostgreSQL: Base de datos principal donde se almacenan los tweets y las relaciones entre usuarios.
+
 Redis: Caché que se utiliza para almacenar temporalmente los tweets más recientes, mejorando el tiempo de respuesta de las consultas subsecuentes.
 
 ## Requisitos para ejecutar el benchmark
