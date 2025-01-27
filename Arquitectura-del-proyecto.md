@@ -13,7 +13,7 @@ La base de datos es el componente central del sistema donde se almacenan los twe
 
 Caché (Redis)
 
-Para optimizar las lecturas y mejorar el rendimiento, se utiliza Redis como caché. Redis almacena en memoria datos frecuentes como los timelines de los usuarios y la información de los seguidores o seguidos de un usuario. Esto reduce la carga sobre la base de datos y mejora significativamente el tiempo de respuesta, especialmente cuando la cantidad de usuarios y tweets crece. Si Redis no está disponible, la aplicación sigue funcionando correctamente utilizando la base de datos SQL como respaldo.
+Para optimizar las lecturas y mejorar el rendimiento, se utiliza Redis como caché. Esta tecnología almacena en memoria datos frecuentes como los timelines de los usuarios y la información de los seguidores o seguidos de un usuario. Esto reduce la carga sobre la base de datos y mejora significativamente el tiempo de respuesta, especialmente cuando la cantidad de usuarios y tweets crece. Si Redis no está disponible, la aplicación sigue funcionando correctamente utilizando la base de datos SQL como respaldo.
 
 ### Servicios y Lógica de Negocio (internal/services)
 La carpeta internal/services contiene la lógica de negocio principal, que incluye:
