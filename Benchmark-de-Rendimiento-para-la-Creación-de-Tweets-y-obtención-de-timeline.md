@@ -1,6 +1,6 @@
 ## Objetivo del Benchmark
 
-El objetivo de este benchmark es evaluar el rendimiento de la creación de tweets utilizando PostgreSQL como base de datos y Redis como caché para mejorar la velocidad de las lecturas. Este proceso simula una red social donde los usuarios crean tweets que deben ser accesibles rápidamente, y Redis juega un papel importante en mejorar la eficiencia de las consultas.
+El objetivo de este benchmark es evaluar el rendimiento de la creación de tweets y la obtención de un timeline utilizando PostgreSQL como base de datos y Redis como caché para mejorar la velocidad de las lecturas. Este proceso simula una red social donde los usuarios crean tweets que deben ser accesibles rápidamente, y Redis juega un papel importante en mejorar la eficiencia de las consultas.
 
 ## Configuración del entorno
 
