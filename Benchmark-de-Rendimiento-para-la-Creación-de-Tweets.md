@@ -50,7 +50,7 @@ Captura de Resultados:
 
 ### Comparación de Resultados
 
-| **Prueba**                  | **Operaciones por Segundo** | **Tiempo Total de Ejecución** |
+| **Prueba**                  | **Operaciones** | **Tiempo Total de Ejecución** |
 |-----------------------------|-----------------------------|-------------------------------|
 | **Con Redis**               | 213                        | 5,73 ms                        |
 | **Sin Redis (Solo PostgreSQL)** | 97                         | 12.29 ms                        |
