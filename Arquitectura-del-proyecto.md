@@ -6,11 +6,13 @@ El punto de entrada del sistema es el archivo main.go, que se encuentra en la ca
 - Routes: Configura las rutas del API utilizando el framework GIN.
 - Base de datos: Configura la conexión con la base de datos, ya sea SQLite en memoria o PostgreSQL, según la configuración especificada al ejecutar el comando run. Si no se especifica la DB a utilizar, por defecto se usará sqlite
 - Redis: Si el servidor Redis está disponible en local, se inicializa para optimizar las lecturas de los timelines y seguidores. Si Redis no está presente, la aplicación utilizará directamente la base de datos SQL para obtener los datos.
+
 Base de Datos (SQLite/PostgreSQL).
 
 La base de datos es el componente central del sistema donde se almacenan los tweets, usuarios, y seguidores. Se utiliza SQLite como base de datos en memoria durante el desarrollo y pruebas, la cuál realiza la creación automática de tablas al iniciar el proyecto. En producción, PostgreSQL puede ser utilizado como alternativa, gracias a la implementación de un patrón de Factory que permite cambiar de base de datos de manera sencilla sin afectar el código.
 
 Caché (Redis)
+
 Para optimizar las lecturas y mejorar el rendimiento, se utiliza Redis como caché. Redis almacena en memoria datos frecuentes como los timelines de los usuarios y la información de los seguidores o seguidos de un usuario. Esto reduce la carga sobre la base de datos y mejora significativamente el tiempo de respuesta, especialmente cuando la cantidad de usuarios y tweets crece. Si Redis no está disponible, la aplicación sigue funcionando correctamente utilizando la base de datos SQL como respaldo.
 
 ### Servicios y Lógica de Negocio (internal/services)
