@@ -41,15 +41,15 @@ Las rutas se definen en la carpeta internal/routes y se organizan en varios arch
 Un usuario hace una solicitud POST a la API para publicar un tweet.
 - El controlador recibe la solicitud a través de la ruta y pasa los datos a los servicios para crear el tweet.
 - El servicio válida que el contenido del tweet no supere los 280 caracteres y que el usuario "creador" del tweet exista, si alguna de las dos condiciones no se cumple, se devuelve un mensaje de error al controlador, si ambas condiciones son verdaderas el servicio interactúa con el repositorio de base de datos para almacenar el tweet en SQLite (o PostgreSQL si está configurado).
-- La respuesta se envía de vuelta al usuario, confirmando que el tweet se ha publicado.
+- El controlador construye la respuesta y se la envía al cliente, confirmando que el tweet se ha publicado o indicando el error si corresponde.
 
 ### Flujo de una solicitud para obtener el timeline de un usuario:
 
 - Un usuario hace una solicitud GET para ver su timeline.
 - El controlador recibe la solicitud a través de la ruta y pasa los datos al servicio encargado de generar el timeline.
 - El servicio consulta si el usuario que solicitó el timeline existe en la DB.
-- El servicio consulta en Redis para obtener el timeline del usuario. Si Redis no está disponible o ese timeline solicitado no está guardado, se hace una consulta directa a la base de datos.
-- Si la consulta es exitosa, se devuelven al usuario los tweets de los usuarios seguidos, ordenados por fecha en forma descendente (DESC). Antes de enviar la información al usuario, si hay conexión a Redis, el caché se actualiza para optimizar futuras lecturas. Al guardar la información en Redis, se evalúa si los datos obtenidos corresponden a una "página completa", basándose en el límite (limit) de la consulta y la cantidad de datos recuperados. Este indicador (un valor booleano) permite mantener el timeline actualizado en caso de que un usuario seguido publique un nuevo Tweet.
+- Si el usuario existe, el servicio consulta en Redis para obtener el timeline del usuario. Si Redis no está disponible o ese timeline solicitado no está guardado, se hace una consulta directa a la base de datos.
+- Si la consulta es exitosa, se devuelve al cliente los tweets de los usuarios seguidos, ordenados por fecha en forma descendente (DESC). Antes de enviar la información al usuario, si hay conexión a Redis, el caché se actualiza para optimizar futuras lecturas. Al guardar la información en Redis, se evalúa si los datos obtenidos corresponden a una "página completa", basándose en el límite (limit) de la consulta y la cantidad de datos recuperados. Este indicador (un valor booleano) permite mantener el timeline actualizado en caso de que un usuario seguido publique un nuevo Tweet. En caso de algun error, se devuelve el mensaje y código HTTP que corresponda.
 
 A continuación, se deja adjunto del flujo general de la obtención de un timeline. En este diagrama no se contemplan los casos de errores que puede arrojar y están validados en el controller (status 500)
 
@@ -57,16 +57,17 @@ A continuación, se deja adjunto del flujo general de la obtención de un timeli
 ### Flujo de un seguimiento de usuario
 
 - Un usuario (denominado "follower") hace una solicitud POST a la API para seguir a otro usuario (denominado "followed").
-- El controlador recibe la solicitud y pasa los datos (follower_id y followed_id) al servicio encargado de gestionar los seguidores.
+- El controlador comprueba que los IDs recibidos sean válidos.
+- Si los datos son correctos (follower_id y followed_id) se los pasa al servicio encargado de gestionar los seguidores.
 - El servicio valida si ambos usuarios (followerId y followedId) existen en la base de datos.
-- Si alguno de los usuarios no existe, se devuelve un mensaje de error con un código de estado 404 (Not found).
-- Si ambos usuarios existen, el servicio consulta al repositorio de base de datos si esa relación de seguimiento ya existe.
-- Si la relación existe, se devuelve un mensaje de error con un código de estado 400 (Bad request).
+- Si alguno de los usuarios no existe, se devuelve un mensaje de error para que el controller devuelva un código de estado 404 (Not found).
+- Si ambos usuarios existen, el servicio consulta al repositorio de base de datos si el follower ya sigue al followed.
+- Si la relación ya existía previamente (usuario 1 sigue a usuario 2), se devuelve un mensaje de error con un código de estado 400 (Bad request).
 - Si no existe relación alguna, el servicio interactúa con el repositorio de base de datos para agregar la relación de seguimiento en la tabla de follows.
 
 ### Flujo de datos: Obtención de los seguidos o seguidores de un Usuario
 
-- Un usuario hace una solicitud GET a la API para obtener el listado de usuarios que está siguiendo, indicando si quiere obtener followers (seguidores) o following (seguidos).
+- Un usuario hace una solicitud GET a la API para obtener el listado de usuarios que está siguiendo o tiene como seguidores, para definir que quiere obtener, debe indicarlo por params utilizando las palabras clave followers (seguidores) o following (siguiendo).
 - El controlador recibe la solicitud y pasa el userId y el tipo de relación (follower o following) al servicio encargado de obtener los seguidores.
 - El servicio consulta Redis para obtener el listado de los seguidos del usuario. Si la información está cacheada en Redis, se devuelve directamente desde allí.
 - Si no se encuentra en la caché o Redis no está disponible, el servicio recurre a la base de datos para obtener la información y la almacena en Redis para futuras consultas.
