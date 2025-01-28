@@ -40,7 +40,7 @@ Las rutas que se pueden utilizar son:
 * [GET] /users_follow/:user_id/follows/:relation_type - Retorna listado de seguidos o seguidores. El param "user_id" es el identificador del usuario que se debe retornar la informacion, el param "relation_type" es el tipo de relacion que se quiere obtener, si se quiere obtener seguidores hay que mandar la palabra "followers", si se quiere obtener seguidos hay que mandar un "following".
 * [GET] /users/:user_id - Retorna la información de un usuario.
 
-En caso de que se utilice una ruta inexistente, la API responderá un status 404 con un mensaje "Endpoint not found".
+En caso de que se haga una solicitud a una ruta inexistente, la API responderá un status 404 con un mensaje "Endpoint not found".
 
 ---
 
