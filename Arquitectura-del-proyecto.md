@@ -68,10 +68,10 @@ A continuación, se deja adjunto del flujo general de la obtención de un timeli
 ### Flujo de datos: Obtención de los seguidos o seguidores de un Usuario
 
 - Un usuario hace una solicitud GET a la API para obtener el listado de usuarios que está siguiendo o tiene como seguidores, para definir que quiere obtener, debe indicarlo por params utilizando las palabras clave followers (seguidores) o following (siguiendo).
-- El controlador recibe la solicitud y pasa el userId y el tipo de relación (follower o following) al servicio encargado de obtener los seguidores.
+- El controlador recibe la solicitud y comprueba que los datos recibidos sean válidos. En caso de que este todo correcto, pasa el userId y el tipo de relación (follower o following) al servicio encargado de obtener los seguidores. Caso contrario, se devuelve un status badRequest junto a un mensaje de error.
 - El servicio consulta Redis para obtener el listado de los seguidos del usuario. Si la información está cacheada en Redis, se devuelve directamente desde allí.
 - Si no se encuentra en la caché o Redis no está disponible, el servicio recurre a la base de datos para obtener la información y la almacena en Redis para futuras consultas.
-- El controlador envía la lista de seguidos de vuelta al usuario solicitante.
+- El controlador envía la lista de seguidos de vuelta al usuario solicitante junto a un código HTTP 200.
 
 ## Estructura de Carpetas
 
