@@ -31,6 +31,14 @@ Los repositorios se encuentran en la carpeta internal/repositories y son respons
 
 ### Rutas (internal/routes)
 Las rutas se definen en la carpeta internal/routes y se organizan en varios archivos, como index_routes.go, user_routes.go, tweets_routes.go, entre otros. Cada uno de estos archivos define las rutas específicas para usuarios, tweets, etc. Las rutas se centralizan en index_routes.go, que luego es importado y llamado en main.go para configurar la aplicación. Esta estructura modularizada permite una mejor organización y escalabilidad del proyecto, facilitando su mantenimiento y ampliación.
+Las rutas que se pueden utilizar son:
+* [POST] /users/create - Crear un usuario. Recibe por body un json con las propiedades "name", "email" y "password".
+* [POST] /users_follow/create - Crea un seguimiento de un usuario a otro. Recibe por body un json con las propiedades "followerId" y "followedId".
+* [POST] /tweets/create - Crea un tweet. Recibe por body un json con las propiedades "authorId" y "content".
+* [GET] /ping - Endpoint para verificar el funcionamiento de la API.
+* [GET] /tweets/:user_id/timeline - Retorna un listado de tweets publicados por las usuarios seguidos, el param "user_id" es el identificador del usuario seguidor.
+* [GET] /users_follow/:user_id/follows/:relation_type - Retorna listado de seguidos o seguidores. El param "user_id" es el identificador del usuario que se debe retornar la informacion, el param "relation_type" es el tipo de relacion que se quiere obtener, si se quiere obtener seguidores hay que mandar la palabra "followers", si se quiere obtener seguidos hay que mandar un "following".
+* [GET] /users/:user_id - Retorna la información de un usuario.
 
 ---
 
